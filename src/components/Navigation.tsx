@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   House,
   User,
@@ -72,7 +73,8 @@ const Navigation = () => {
           {/* Logo / Brand Pill */}
           <button
             onClick={() => scrollToSection("#home")}
-            className="flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-full hover:bg-muted/50 transition-colors group"
+            className="flex items-center gap-2.5 pl-2 pr-3 py-1 rounded-full hover:bg-muted/50 transition-colors group focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            aria-label="Back to top"
           >
             <img
               src="/assets/logo.jpg"
@@ -93,14 +95,24 @@ const Navigation = () => {
                 <button
                   key={item.name}
                   onClick={() => scrollToSection(item.href)}
-                  className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 ${
+                  className={`relative flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
                     isActive
-                      ? "bg-foreground text-background shadow-sm font-bold"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                      ? "text-background font-bold"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                   }`}
+                  aria-current={isActive ? "page" : undefined}
                 >
-                  <Icon size={15} weight={isActive ? "fill" : "duotone"} />
-                  <span>{item.name}</span>
+                  {isActive && (
+                    <motion.div
+                      layoutId="navActivePill"
+                      className="absolute inset-0 bg-foreground rounded-full shadow-sm"
+                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-1.5">
+                    <Icon size={15} weight={isActive ? "fill" : "duotone"} />
+                    <span>{item.name}</span>
+                  </span>
                 </button>
               );
             })}
@@ -111,21 +123,23 @@ const Navigation = () => {
             {/* Theme Toggle Button */}
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="p-2 rounded-full text-foreground/80 hover:text-foreground hover:bg-muted/70 transition-colors"
+              className="p-2 rounded-full text-foreground/80 hover:text-foreground hover:bg-muted/70 transition-all duration-200 active:scale-95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
             >
               {theme === "dark" ? (
-                <SunDim size={18} weight="duotone" className="text-amber-400" />
+                <SunDim size={18} weight="duotone" className="text-amber-400 animate-fade-in" />
               ) : (
-                <MoonStars size={18} weight="duotone" className="text-indigo-600" />
+                <MoonStars size={18} weight="duotone" className="text-indigo-600 animate-fade-in" />
               )}
             </button>
 
             {/* Mobile Hamburger Toggle */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-full md:hidden text-foreground hover:bg-muted/70 transition-colors"
+              className="p-2 rounded-full md:hidden text-foreground hover:bg-muted/70 transition-colors focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
               aria-label="Toggle menu"
+              aria-expanded={isOpen}
             >
               {isOpen ? <X size={18} weight="bold" /> : <List size={18} weight="bold" />}
             </button>
@@ -133,42 +147,56 @@ const Navigation = () => {
         </nav>
 
         {/* Mobile Dropdown Panel */}
-        {isOpen && (
-          <div className="pointer-events-auto mt-2 p-3 rounded-2xl border border-border/80 bg-background/95 backdrop-blur-xl shadow-2xl md:hidden animate-scale-in">
-            <div className="flex flex-col gap-1">
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeSection === item.href.substring(1);
-                return (
-                  <button
-                    key={item.name}
-                    onClick={() => scrollToSection(item.href)}
-                    className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-left transition-all ${
-                      isActive
-                        ? "bg-foreground text-background"
-                        : "text-foreground/80 hover:bg-muted"
-                    }`}
-                  >
-                    <Icon size={18} weight={isActive ? "fill" : "duotone"} />
-                    <span>{item.name}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -8, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+              className="pointer-events-auto mt-2 p-3 rounded-2xl border border-border/80 bg-background/95 backdrop-blur-xl shadow-2xl md:hidden"
+            >
+              <div className="flex flex-col gap-1">
+                {navItems.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = activeSection === item.href.substring(1);
+                  return (
+                    <button
+                      key={item.name}
+                      onClick={() => scrollToSection(item.href)}
+                      className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-left transition-all ${
+                        isActive
+                          ? "bg-foreground text-background"
+                          : "text-foreground/80 hover:bg-muted"
+                      }`}
+                    >
+                      <Icon size={18} weight={isActive ? "fill" : "duotone"} />
+                      <span>{item.name}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
       {/* Floating Scroll To Top Button */}
-      {showScrollTop && (
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-6 right-6 z-40 p-3 rounded-full border border-border/80 bg-foreground text-background shadow-2xl hover:-translate-y-1 transition-transform"
-          aria-label="Scroll to top"
-        >
-          <ArrowUp size={18} weight="bold" />
-        </button>
-      )}
+      <AnimatePresence>
+        {showScrollTop && (
+          <motion.button
+            initial={{ opacity: 0, scale: 0.8, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.8, y: 20 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="fixed bottom-6 right-6 z-40 p-3 rounded-full border border-border/80 bg-foreground text-background shadow-2xl hover:-translate-y-1 active:scale-95 transition-transform focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
+            aria-label="Scroll to top"
+          >
+            <ArrowUp size={18} weight="bold" />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </>
   );
 };

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Briefcase, GraduationCap, DownloadSimple, CalendarBlank, MapPinLine } from "@phosphor-icons/react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Briefcase, GraduationCap, DownloadSimple, CalendarBlank, MapPinLine, CaretRight } from "@phosphor-icons/react";
 
 const workExperience = [
   {
@@ -70,7 +71,7 @@ const Resume = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
           <div>
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-muted-foreground block mb-2">
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-muted-foreground block mb-2 font-mono">
               03 / Background & Journey
             </span>
             <h2 className="font-display font-black text-4xl sm:text-6xl uppercase tracking-tight text-foreground">
@@ -83,77 +84,109 @@ const Resume = () => {
             download="Natnael-Tewodros-Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border bg-foreground text-background font-semibold text-xs uppercase tracking-wider hover:scale-105 transition-all shadow-md self-start md:self-auto"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border bg-foreground text-background font-semibold text-xs uppercase tracking-wider hover:opacity-90 active:scale-95 transition-all shadow-md self-start md:self-auto focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none group"
           >
-            <DownloadSimple size={18} weight="bold" />
+            <DownloadSimple size={18} weight="bold" className="group-hover:-translate-y-0.5 transition-transform" />
             <span>Download CV</span>
           </a>
         </div>
 
-        {/* Tab Selector Buttons */}
+        {/* Tab Selector Buttons with Animated Pill */}
         <div className="flex items-center gap-2 mb-12 p-1.5 rounded-full border border-border/80 bg-card/60 w-fit">
           <button
             onClick={() => setTab("work")}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
-              tab === "work"
-                ? "bg-foreground text-background shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
+            className={`relative flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              tab === "work" ? "text-background" : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <Briefcase size={16} weight={tab === "work" ? "fill" : "duotone"} />
-            <span>Work Experience</span>
+            {tab === "work" && (
+              <motion.div
+                layoutId="resumeTabHighlight"
+                className="absolute inset-0 bg-foreground rounded-full shadow-sm"
+                transition={{ type: "spring", stiffness: 400, damping: 32 }}
+              />
+            )}
+            <span className="relative z-10 flex items-center gap-2">
+              <Briefcase size={16} weight={tab === "work" ? "fill" : "duotone"} />
+              <span>Work Experience</span>
+              <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${tab === "work" ? "bg-background/20 text-background" : "bg-muted text-muted-foreground"}`}>
+                3
+              </span>
+            </span>
           </button>
 
           <button
             onClick={() => setTab("education")}
-            className={`flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 ${
-              tab === "education"
-                ? "bg-foreground text-background shadow-sm"
-                : "text-muted-foreground hover:text-foreground"
+            className={`relative flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
+              tab === "education" ? "text-background" : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            <GraduationCap size={16} weight={tab === "education" ? "fill" : "duotone"} />
-            <span>Education</span>
+            {tab === "education" && (
+              <motion.div
+                layoutId="resumeTabHighlight"
+                className="absolute inset-0 bg-foreground rounded-full shadow-sm"
+                transition={{ type: "spring", stiffness: 400, damping: 32 }}
+              />
+            )}
+            <span className="relative z-10 flex items-center gap-2">
+              <GraduationCap size={16} weight={tab === "education" ? "fill" : "duotone"} />
+              <span>Education</span>
+              <span className={`text-[10px] font-mono px-1.5 py-0.2 rounded-full ${tab === "education" ? "bg-background/20 text-background" : "bg-muted text-muted-foreground"}`}>
+                2
+              </span>
+            </span>
           </button>
         </div>
 
         {/* Timeline Items */}
-        <div className="space-y-6">
-          {timelineData.map((item, idx) => (
-            <div
-              key={idx}
-              className="p-6 sm:p-8 rounded-2xl border border-border/60 bg-card hover:border-foreground/40 transition-all duration-300 group"
-            >
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border/60 pb-4 mb-4">
-                <div>
-                  <h3 className="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide text-foreground group-hover:text-emerald-500 transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mt-1">
-                    {item.company}
-                  </p>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={tab}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25 }}
+            className="space-y-6"
+          >
+            {timelineData.map((item, idx) => (
+              <div
+                key={idx}
+                className="p-6 sm:p-8 rounded-2xl border border-border/60 bg-card hover:border-foreground/30 hover:shadow-lg transition-all duration-300 group"
+              >
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border/60 pb-4 mb-5">
+                  <div>
+                    <h3 className="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide text-foreground group-hover:text-sky-400 transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mt-1">
+                      {item.company}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3 text-xs font-mono text-muted-foreground">
+                    <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/60 border border-border/40 text-[11px]">
+                      <CalendarBlank size={14} weight="duotone" className="text-sky-400" />
+                      {item.date}
+                    </span>
+                    <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/60 border border-border/40 text-[11px]">
+                      <MapPinLine size={14} weight="duotone" className="text-rose-400" />
+                      {item.location}
+                    </span>
+                  </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-muted-foreground">
-                  <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/60 border border-border/40">
-                    <CalendarBlank size={14} weight="duotone" />
-                    {item.date}
-                  </span>
-                  <span className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-muted/60 border border-border/40">
-                    <MapPinLine size={14} weight="duotone" />
-                    {item.location}
-                  </span>
-                </div>
+                <ul className="space-y-3 text-sm text-foreground/80 leading-relaxed">
+                  {item.details.map((detail, dIdx) => (
+                    <li key={dIdx} className="flex items-start gap-2.5">
+                      <CaretRight size={15} weight="bold" className="text-sky-400 mt-1 flex-shrink-0" />
+                      <span>{detail}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-
-              <ul className="space-y-2.5 list-disc list-inside text-sm text-foreground/80 leading-relaxed">
-                {item.details.map((detail, dIdx) => (
-                  <li key={dIdx}>{detail}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+            ))}
+          </motion.div>
+        </AnimatePresence>
 
       </div>
     </section>

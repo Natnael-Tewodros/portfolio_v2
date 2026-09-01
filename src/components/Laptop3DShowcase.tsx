@@ -227,13 +227,18 @@ export const Laptop3DShowcase: React.FC = () => {
                         <span>Live Preview</span>
                         <div className="flex gap-1.5">
                           {showcaseProjects.map((_, i) => (
-                            <span
+                            <button
                               key={i}
-                              className="rounded-full transition-all duration-300"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setActiveSlide(i);
+                              }}
+                              className="rounded-full transition-all duration-300 focus:outline-none"
+                              aria-label={`Showcase slide ${i + 1}`}
                               style={{
                                 width: i === activeSlide ? 16 : 6,
                                 height: 6,
-                                backgroundColor: i === activeSlide ? current.accent : "rgba(255,255,255,0.15)",
+                                backgroundColor: i === activeSlide ? current.accent : "rgba(255,255,255,0.25)",
                               }}
                             />
                           ))}
