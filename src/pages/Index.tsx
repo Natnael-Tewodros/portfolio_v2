@@ -5,12 +5,10 @@ import Skills from "@/components/Skills";
 import Resume from "@/components/Resume";
 import Footer from "@/components/Footer";
 import Navigation from "@/components/Navigation";
-import InteractiveBackground from "@/components/InteractiveBackground";
 
 const Index = () => {
   return (
-    <div className="min-h-screen portfolio-shell text-foreground relative">
-      <InteractiveBackground />
+    <div className="min-h-screen portfolio-shell text-foreground">
       <Navigation />
       <Hero />
       <About />

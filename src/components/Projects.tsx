@@ -1,16 +1,27 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Image, Sparkle, X, ArrowsOut, SquaresFour, FilmStrip } from "@phosphor-icons/react";
+import {
+  Image,
+  Sparkle,
+  X,
+  ArrowsOut,
+  SquaresFour,
+  FilmStrip,
+  ShieldCheck,
+  GithubLogo,
+  LockKey
+} from "@phosphor-icons/react";
 
 interface Project {
   title: string;
   category: string;
+  type: "side_project" | "company_project";
   platform: string;
   description: string;
   tech: string[];
-  image: string;
-  github: string;
-  demo: string;
+  image?: string;
+  github?: string;
+  demo?: string;
   badge: string;
 }
 
@@ -18,62 +29,130 @@ const projectsList: Project[] = [
   {
     title: "Ekub Platform",
     category: "Financial App",
+    type: "side_project",
     platform: "React / Node.js",
-    description: "Financial saving circle platform with group payments, draw schedules, and transaction tracking.",
+    description: "Financial saving circle platform with group payments, draw schedules, and real-time transaction tracking.",
     tech: ["React", "TypeScript", "Express", "Prisma", "PostgreSQL"],
     image: "/assets/project2.png",
     github: "https://github.com/Natnael-Tewodros/Ekub",
     demo: "#",
-    badge: "Active Project"
+    badge: "Side Project"
   },
   {
     title: "ID Management System",
     category: "Security & Credentials",
+    type: "company_project",
     platform: "Spring Boot / Next.js",
-    description: "Team project for secure identity management, credential verification, and role-based access control.",
+    description: "Enterprise system for secure identity management, credential verification, and role-based access control.",
     tech: ["Spring Boot", "Next.js", "PostgreSQL", "Docker"],
-    image: "/assets/project2.png",
-    github: "https://github.com/Natnael-Tewodros",
-    demo: "#",
-    badge: "Team Project"
+    badge: "Company Work"
   },
   {
     title: "Careu General Trading",
     category: "E-Commerce & Import",
+    type: "company_project",
     platform: "React / Tailwind",
-    description: "Enterprise web platform for product catalogs, import/export services, and inquiries.",
+    description: "Commercial enterprise web platform for product catalogs, import/export operations, and customer inquiries.",
     tech: ["React", "TypeScript", "Tailwind CSS", "Node.js"],
-    image: "/assets/project2.png",
-    github: "https://github.com/Natnael-Tewodros",
-    demo: "#",
-    badge: "Commercial"
+    badge: "Company Work"
   },
   {
     title: "Feedback System (FMS)",
     category: "Enterprise Analytics",
+    type: "company_project",
     platform: "Spring Boot / Next.js",
-    description: "Centralized platform to collect, analyze, and process institutional client and employee feedback.",
+    description: "Centralized analytics platform to collect, analyze, and process institutional client and employee feedback.",
     tech: ["Spring Boot", "Next.js", "PostgreSQL", "Docker"],
-    image: "/assets/project2.png",
-    github: "https://github.com/Natnael-Tewodros",
-    demo: "#",
-    badge: "Full-Stack"
+    badge: "Company Work"
   },
   {
     title: "Daycare Management",
     category: "Education & Operations",
+    type: "company_project",
     platform: "Spring Boot / Next.js",
-    description: "Operations platform for child records, attendance, staff coordination, and parent communication.",
+    description: "Operations platform for child records, attendance, staff coordination, and parent communication workflows.",
     tech: ["Spring Boot", "Next.js", "Docker", "PostgreSQL"],
+    badge: "Company Work"
+  },
+  {
+    title: "Portfolio & 3D Interactive Web",
+    category: "Interactive Design",
+    type: "side_project",
+    platform: "React / Vite / Motion",
+    description: "High-performance personal engineering portfolio featuring interactive 3D perspective models and fluid canvas physics.",
+    tech: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
     image: "/assets/project2.png",
-    github: "https://github.com/Natnael-Tewodros",
+    github: "https://github.com/Natnael-Tewodros/portfolio_v2",
     demo: "#",
-    badge: "Full-Stack"
+    badge: "Side Project"
   }
 ];
 
-const Projects = () => {
+// 3D Floating Glass Card with dynamic specular glare & perspective tilt
+const Glass3DCard: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+}> = ({ children, className = "" }) => {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [rotX, setRotX] = useState(0);
+  const [rotY, setRotY] = useState(0);
+  const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const rX = ((y - centerY) / centerY) * -9;
+    const rY = ((x - centerX) / centerX) * 9;
+
+    setRotX(rX);
+    setRotY(rY);
+    setGlare({
+      x: (x / rect.width) * 100,
+      y: (y / rect.height) * 100,
+      opacity: 0.18,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setRotX(0);
+    setRotY(0);
+    setGlare({ x: 50, y: 50, opacity: 0 });
+  };
+
+  return (
+    <div style={{ perspective: "1100px" }} className="h-full w-full">
+      <div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          transform: `rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(0)`,
+          transition: "transform 0.15s ease-out",
+          transformStyle: "preserve-3d",
+        }}
+        className={`relative rounded-3xl border border-border/80 bg-card/70 backdrop-blur-xl shadow-xl hover:shadow-2xl hover:border-sky-400/50 transition-colors duration-300 overflow-hidden ${className}`}
+      >
+        {/* Specular Glass Glare Reflection Layer */}
+        <div
+          className="pointer-events-none absolute inset-0 transition-opacity duration-300 z-10"
+          style={{
+            background: `radial-gradient(circle 280px at ${glare.x}% ${glare.y}%, rgba(255, 255, 255, ${glare.opacity}), transparent 70%)`,
+          }}
+        />
+        {children}
+      </div>
+    </div>
+  );
+};
+
+const Projects: React.FC = () => {
   const [viewMode, setViewMode] = useState<"marquee" | "grid">("marquee");
+  const [filterType, setFilterType] = useState<"all" | "side_project" | "company_project">("all");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   // Close modal on ESC key
@@ -85,11 +164,15 @@ const Projects = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Multiply items for continuous looping track
-  const marqueeItems = [...projectsList, ...projectsList, ...projectsList];
+  const filteredProjects = projectsList.filter((p) => {
+    if (filterType === "all") return true;
+    return p.type === filterType;
+  });
+
+  const marqueeItems = [...filteredProjects, ...filteredProjects, ...filteredProjects];
 
   return (
-    <section id="projects" className="py-24 border-t border-border/60 relative bg-background overflow-hidden">
+    <section id="projects" className="py-24 border-t border-border/60 relative bg-background/50 overflow-hidden">
       
       {/* Section Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
@@ -99,126 +182,191 @@ const Projects = () => {
               04 / Portfolio Showcase
             </span>
             <h2 className="font-display font-black text-3xl sm:text-5xl uppercase tracking-tight text-foreground">
-              WORK SHOWCASE
+              WORK & PROJECTS
             </h2>
           </div>
 
-          {/* View Mode Toggle Controls */}
-          <div className="flex items-center gap-2 p-1.5 rounded-full border border-border/80 bg-card/60 w-fit self-start md:self-auto">
-            <button
-              onClick={() => setViewMode("marquee")}
-              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
-                viewMode === "marquee"
-                  ? "bg-foreground text-background shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-              title="Continuous Marquee Carousel"
-            >
-              <FilmStrip size={14} weight="duotone" />
-              <span>Marquee</span>
-            </button>
+          {/* View Mode & Filter Controls */}
+          <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
+            {/* Filter Pills */}
+            <div className="flex items-center gap-1.5 p-1 rounded-full border border-border/80 bg-card/60">
+              <button
+                onClick={() => setFilterType("all")}
+                className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider transition-all ${
+                  filterType === "all"
+                    ? "bg-foreground text-background shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                All ({projectsList.length})
+              </button>
+              <button
+                onClick={() => setFilterType("side_project")}
+                className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider transition-all ${
+                  filterType === "side_project"
+                    ? "bg-foreground text-background shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                Side Projects
+              </button>
+              <button
+                onClick={() => setFilterType("company_project")}
+                className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider transition-all ${
+                  filterType === "company_project"
+                    ? "bg-foreground text-background shadow-sm"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                Company Work
+              </button>
+            </div>
 
-            <button
-              onClick={() => setViewMode("grid")}
-              className={`flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none ${
-                viewMode === "grid"
-                  ? "bg-foreground text-background shadow-sm"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-              title="Grid View (Browse all)"
-            >
-              <SquaresFour size={14} weight="duotone" />
-              <span>Grid ({projectsList.length})</span>
-            </button>
+            {/* Layout Toggle (Marquee / Grid) */}
+            <div className="flex items-center gap-1 p-1 rounded-full border border-border/80 bg-card/60">
+              <button
+                onClick={() => setViewMode("marquee")}
+                className={`p-1.5 rounded-full transition-all ${
+                  viewMode === "marquee"
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+                title="Marquee Loop"
+                aria-label="Marquee view"
+              >
+                <FilmStrip size={16} weight="duotone" />
+              </button>
+              <button
+                onClick={() => setViewMode("grid")}
+                className={`p-1.5 rounded-full transition-all ${
+                  viewMode === "grid"
+                    ? "bg-foreground text-background"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+                title="Grid View"
+                aria-label="Grid view"
+              >
+                <SquaresFour size={16} weight="duotone" />
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Render Mode: Marquee or Grid */}
+      {/* Render Mode: Continuous 3D Glass Marquee or 3D Glass Grid */}
       {viewMode === "marquee" ? (
-        <div className="w-full relative hero-carousel-container py-4">
-          <div className="carousel-track-scroll flex gap-6 w-max">
+        <div className="w-full relative hero-carousel-container py-6">
+          <div className="carousel-track-scroll flex gap-6 w-max px-4">
             {marqueeItems.map((item, idx) => (
-              <article
-                key={idx}
-                className="w-[320px] sm:w-[360px] flex-shrink-0 rounded-2xl border border-border/70 bg-card p-5 shadow-lg hover:border-sky-400/60 hover:shadow-2xl hover:scale-[1.01] transition-all duration-300 flex flex-col justify-between group"
-              >
-                {/* Card Header & Badges */}
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-[10px] font-bold uppercase tracking-wider">
-                      <Sparkle size={12} weight="fill" />
-                      {item.badge}
-                    </span>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-                      {item.platform}
-                    </span>
-                  </div>
-
-                  <h3 className="font-display font-black text-xl uppercase tracking-tight text-foreground group-hover:text-sky-400 transition-colors mb-1.5">
-                    {item.title}
-                  </h3>
-                  <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-widest block mb-3">
-                    {item.category}
-                  </span>
-
-                  <p className="text-xs text-foreground/80 leading-relaxed line-clamp-3 mb-4">
-                    {item.description}
-                  </p>
-                </div>
-
-                {/* Tech Stack & Actions */}
-                <div>
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {item.tech.map((t, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="px-2 py-0.5 rounded-full border border-border/60 bg-muted/40 text-[9px] font-semibold uppercase tracking-wider text-muted-foreground"
-                      >
-                        {t}
+              <div key={idx} className="w-[330px] sm:w-[380px] flex-shrink-0">
+                <Glass3DCard className="p-6 flex flex-col justify-between h-[360px]">
+                  {/* Card Header & Badges */}
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-3.5">
+                      {item.type === "company_project" ? (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">
+                          <ShieldCheck size={13} weight="fill" />
+                          <span>{item.badge}</span>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-[10px] font-bold uppercase tracking-wider">
+                          <Sparkle size={12} weight="fill" />
+                          <span>{item.badge}</span>
+                        </span>
+                      )}
+                      <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                        {item.platform}
                       </span>
-                    ))}
+                    </div>
+
+                    <h3 className="font-display font-black text-xl uppercase tracking-tight text-foreground group-hover:text-sky-400 transition-colors mb-1.5">
+                      {item.title}
+                    </h3>
+                    <span className="text-[11px] font-mono text-muted-foreground uppercase tracking-widest block mb-3.5">
+                      {item.category}
+                    </span>
+
+                    <p className="text-xs text-foreground/80 leading-relaxed line-clamp-3 mb-4">
+                      {item.description}
+                    </p>
                   </div>
 
-                  <div className="flex items-center gap-2 pt-3 border-t border-border/60">
-                    <button
-                      onClick={() => setSelectedProject(item)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-border bg-foreground text-background hover:opacity-90 active:scale-95 text-[11px] font-semibold uppercase tracking-wider transition-all duration-200 shadow-sm focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-                    >
-                      <Image size={15} weight="duotone" />
-                      <span>View Image</span>
-                    </button>
-                  </div>
-                </div>
+                  {/* Tech Stack & Action Footer */}
+                  <div>
+                    <div className="flex flex-wrap gap-1.5 mb-4">
+                      {item.tech.map((t, tIdx) => (
+                        <span
+                          key={tIdx}
+                          className="px-2.5 py-0.5 rounded-full border border-border/60 bg-muted/40 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
 
-              </article>
+                    <div className="flex items-center justify-between gap-2 pt-3 border-t border-border/60">
+                      {item.type === "side_project" && item.image ? (
+                        <div className="flex items-center gap-2">
+                          <button
+                            onClick={() => setSelectedProject(item)}
+                            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-border bg-foreground text-background hover:opacity-90 active:scale-95 text-[11px] font-semibold uppercase tracking-wider transition-all duration-200 shadow-sm"
+                          >
+                            <Image size={15} weight="duotone" />
+                            <span>View Image</span>
+                          </button>
+                          {item.github && (
+                            <a
+                              href={item.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="p-2 rounded-full border border-border/80 bg-card hover:bg-foreground hover:text-background text-muted-foreground transition-colors"
+                              title="View Code Repository"
+                            >
+                              <GithubLogo size={15} weight="duotone" />
+                            </a>
+                          )}
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground">
+                          <LockKey size={14} weight="duotone" className="text-emerald-400" />
+                          <span>Enterprise Architecture</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </Glass3DCard>
+              </div>
             ))}
           </div>
         </div>
       ) : (
-        /* Static Grid View */
+        /* Static 3D Glass Grid View */
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in">
-            {projectsList.map((item, idx) => (
-              <article
-                key={idx}
-                className="rounded-2xl border border-border/70 bg-card p-6 shadow-md hover:border-sky-400/60 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
-              >
+            {filteredProjects.map((item, idx) => (
+              <Glass3DCard key={idx} className="p-7 flex flex-col justify-between min-h-[380px]">
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-[10px] font-bold uppercase tracking-wider">
-                      <Sparkle size={12} weight="fill" />
-                      {item.badge}
-                    </span>
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    {item.type === "company_project" ? (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase tracking-wider">
+                        <ShieldCheck size={14} weight="fill" />
+                        <span>{item.badge}</span>
+                      </span>
+                    ) : (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-400 text-[10px] font-bold uppercase tracking-wider">
+                        <Sparkle size={13} weight="fill" />
+                        <span>{item.badge}</span>
+                      </span>
+                    )}
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
                       {item.platform}
                     </span>
                   </div>
 
-                  <h3 className="font-display font-black text-2xl uppercase tracking-tight text-foreground group-hover:text-sky-400 transition-colors mb-1.5">
+                  <h3 className="font-display font-black text-2xl uppercase tracking-tight text-foreground mb-2">
                     {item.title}
                   </h3>
-                  <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest block mb-3">
+                  <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest block mb-4">
                     {item.category}
                   </span>
 
@@ -239,26 +387,45 @@ const Projects = () => {
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-2 pt-4 border-t border-border/60">
-                    <button
-                      onClick={() => setSelectedProject(item)}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-foreground text-background hover:opacity-90 active:scale-95 text-xs font-semibold uppercase tracking-wider transition-all duration-200 shadow-sm focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-                    >
-                      <Image size={16} weight="duotone" />
-                      <span>View Image</span>
-                    </button>
+                  <div className="flex items-center justify-between gap-2 pt-4 border-t border-border/60">
+                    {item.type === "side_project" && item.image ? (
+                      <div className="flex items-center gap-3">
+                        <button
+                          onClick={() => setSelectedProject(item)}
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-foreground text-background hover:opacity-90 active:scale-95 text-xs font-semibold uppercase tracking-wider transition-all duration-200 shadow-sm"
+                        >
+                          <Image size={16} weight="duotone" />
+                          <span>View Image</span>
+                        </button>
+                        {item.github && (
+                          <a
+                            href={item.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="p-2 rounded-full border border-border/80 bg-card hover:bg-foreground hover:text-background text-muted-foreground transition-colors"
+                            title="View GitHub Repository"
+                          >
+                            <GithubLogo size={16} weight="duotone" />
+                          </a>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
+                        <LockKey size={15} weight="duotone" className="text-emerald-400" />
+                        <span>Protected Enterprise System</span>
+                      </div>
+                    )}
                   </div>
                 </div>
-
-              </article>
+              </Glass3DCard>
             ))}
           </div>
         </div>
       )}
 
-      {/* Lightbox / Modal Image Preview */}
+      {/* Lightbox / Modal Image Preview for Side Projects */}
       <AnimatePresence>
-        {selectedProject && (
+        {selectedProject && selectedProject.image && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10">
             {/* Backdrop */}
             <motion.div
@@ -266,7 +433,7 @@ const Projects = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedProject(null)}
-              className="absolute inset-0 bg-background/80 backdrop-blur-xl"
+              className="absolute inset-0 bg-background/85 backdrop-blur-xl"
             />
 
             {/* Modal Dialog */}
@@ -275,7 +442,7 @@ const Projects = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 16 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="relative w-full max-w-4xl rounded-3xl border border-border bg-card shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
+              className="relative w-full max-w-4xl rounded-3xl border border-border bg-card/95 backdrop-blur-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]"
             >
               {/* Modal Header */}
               <div className="flex items-center justify-between p-4 sm:p-6 border-b border-border/60 bg-muted/30 shrink-0">
@@ -313,7 +480,7 @@ const Projects = () => {
                 </div>
               </div>
 
-              {/* Modal Body with Image */}
+              {/* Modal Body */}
               <div className="p-4 sm:p-6 overflow-y-auto flex-1 flex flex-col items-center justify-center bg-background/50">
                 <div className="w-full rounded-2xl overflow-hidden border border-border/80 bg-muted/20 shadow-inner">
                   <img
