@@ -30,13 +30,7 @@ const showcaseProjects: ShowcaseProject[] = [
     tech: "React • TypeScript • Prisma",
     gradient: "linear-gradient(135deg, #0c1929 0%, #0f172a 50%, #1e1b4b 100%)",
     accent: "#38bdf8",
-    code: `// Ekub Financial Circle
-const drawWinner = (members) => {
-  const idx = Math.floor(
-    Math.random() * members.length
-  );
-  return members[idx];
-};`,
+    image: "/assets/ekub.jpg",
   },
   {
     title: "ID Management",

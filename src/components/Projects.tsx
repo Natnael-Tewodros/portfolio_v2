@@ -33,6 +33,7 @@ const projectsList: Project[] = [
     platform: "React / Node.js",
     description: "Financial saving circle platform with group payments, draw schedules, and real-time transaction tracking.",
     tech: ["React", "TypeScript", "Express", "Prisma", "PostgreSQL"],
+    image: "/assets/ekub.jpg",
     github: "https://github.com/Natnael-Tewodros/Ekub",
     demo: "#",
     badge: "Side Project"
