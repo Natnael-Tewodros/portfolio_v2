@@ -86,8 +86,8 @@ const About = () => {
                     <a
                       key={item.label}
                       href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      target={item.href.startsWith("mailto:") ? undefined : "_blank"}
+                      rel={item.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/80 bg-card hover:bg-foreground hover:text-background active:scale-95 text-xs font-semibold uppercase tracking-wider transition-all duration-200 shadow-sm focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
                     >
                       <Icon size={16} weight="duotone" />
