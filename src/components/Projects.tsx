@@ -74,12 +74,12 @@ const projectsList: Project[] = [
     badge: "Company Work"
   },
   {
-    title: "Portfolio & 3D Interactive Web",
-    category: "Interactive Design",
+    title: "Personal Developer Portfolio",
+    category: "Web Application",
     type: "side_project",
-    platform: "React / Vite / Motion",
-    description: "Personal engineering portfolio showcasing performant web platforms, elegant user experiences, interactive 3D perspective models, and fluid canvas physics.",
-    tech: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    platform: "React / Vite",
+    description: "Responsive personal portfolio built to showcase full-stack projects, technical skillsets, professional background, and contact channels.",
+    tech: ["React", "TypeScript", "Tailwind CSS"],
     image: "/assets/portfolio.png",
     github: "https://github.com/Natnael-Tewodros/portfolio_v2",
     demo: "#",
