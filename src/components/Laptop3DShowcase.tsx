@@ -1,77 +1,10 @@
-import React, { useState, useEffect, useRef } from "react";
-import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
-import { Sparkle, Globe } from "@phosphor-icons/react";
-
-const showcaseProjects = [
-  {
-    title: "Ekub Platform",
-    tag: "Active Project",
-    tech: "React • TypeScript • Prisma",
-    gradient: "linear-gradient(135deg, #0c1929 0%, #0f172a 50%, #1e1b4b 100%)",
-    accent: "#38bdf8",
-    code: `// Ekub Financial Circle
-const drawWinner = (members) => {
-  const idx = Math.floor(
-    Math.random() * members.length
-  );
-  return members[idx];
-};`
-  },
-  {
-    title: "ID Management",
-    tag: "Team Project",
-    tech: "Spring Boot • Next.js • Docker",
-    gradient: "linear-gradient(135deg, #052e16 0%, #0f172a 50%, #134e4a 100%)",
-    accent: "#34d399",
-    code: `// ID Access Control
-@PreAuthorize("hasRole('ADMIN')")
-public UserDTO verifyIdentity(
-    String userId
-) {
-  return identityService.validate(userId);
-}`
-  },
-  {
-    title: "Careu Trading",
-    tag: "Commercial Web App",
-    tech: "React • Tailwind • Node.js",
-    gradient: "linear-gradient(135deg, #451a03 0%, #0f172a 50%, #431407 100%)",
-    accent: "#fbbf24",
-    code: `// Product Catalog
-const catalog = await fetchProducts({
-  category: "import-export",
-  featured: true,
-  limit: 20
-});`
-  },
-  {
-    title: "Feedback System",
-    tag: "Enterprise System",
-    tech: "Spring Boot • PostgreSQL",
-    gradient: "linear-gradient(135deg, #3b0764 0%, #0f172a 50%, #2e1065 100%)",
-    accent: "#c084fc",
-    code: `// Sentiment Analytics
-export function aggregate(reports) {
-  return reports
-    .filter(r => r.verified)
-    .map(r => r.sentimentScore);
-}`
-  }
-];
+import React, { useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Globe } from "@phosphor-icons/react";
 
 export const Laptop3DShowcase: React.FC = () => {
   const shouldReduceMotion = useReducedMotion();
-  const [activeSlide, setActiveSlide] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % showcaseProjects.length);
-    }, 4200);
-    return () => clearInterval(timer);
-  }, []);
-
-  const current = showcaseProjects[activeSlide];
 
   // Duration constants
   const BODY_DURATION = shouldReduceMotion ? 0 : 2.6;
@@ -81,17 +14,12 @@ export const Laptop3DShowcase: React.FC = () => {
   return (
     <div className="w-full flex items-center justify-center py-6" ref={containerRef}>
       
-      {/* 3D Perspective Container — must use inline style for perspective to actually work */}
+      {/* 3D Perspective Container — must use inline style for perspective to work */}
       <div
         style={{ perspective: "1200px" }}
         className="w-full max-w-[520px] relative"
       >
-        {/* 
-          LAPTOP BODY — The entire laptop unit.
-          Starts: rotated -30deg on Z (anticlockwise), 40deg on X (tilted down toward user), 
-                  -15deg on Y (slight sideways), shifted down 80px, scaled to 0.65, invisible
-          Ends:   all rotations 0, normal position, scale 1, fully visible
-        */}
+        {/* LAPTOP BODY */}
         <motion.div
           initial={{
             rotateZ: shouldReduceMotion ? 0 : -30,
@@ -117,11 +45,7 @@ export const Laptop3DShowcase: React.FC = () => {
           className="w-full relative"
         >
 
-          {/* 
-            LAPTOP LID (Screen) — Hinged at the bottom edge.
-            Starts: rotated -88deg on X-axis (nearly flat/closed against the keyboard)
-            Ends:   rotated 0deg (fully open, facing user)
-          */}
+          {/* LAPTOP LID (Screen) */}
           <motion.div
             initial={{
               rotateX: shouldReduceMotion ? 0 : -88,
@@ -159,11 +83,11 @@ export const Laptop3DShowcase: React.FC = () => {
                 style={{
                   boxShadow: "inset 0 0 20px rgba(0,0,0,0.6), 0 0 1px rgba(56,189,248,0.15)",
                 }}
-                className="w-full aspect-[16/10] rounded-lg overflow-hidden bg-[#0a0a0f] border border-neutral-800/80 relative flex flex-col"
+                className="w-full aspect-[16/10] rounded-lg overflow-hidden bg-[#0a0a0f] border border-neutral-800/80 relative flex flex-col group/screen"
               >
 
                 {/* macOS title bar */}
-                <div className="h-7 bg-[#1a1a1f] border-b border-neutral-800/60 px-3 flex items-center justify-between shrink-0">
+                <div className="h-7 bg-[#1a1a1f] border-b border-neutral-800/60 px-3 flex items-center justify-between shrink-0 z-10">
                   <div className="flex items-center gap-1.5">
                     <span className="w-[10px] h-[10px] rounded-full bg-[#ff5f57] inline-block" />
                     <span className="w-[10px] h-[10px] rounded-full bg-[#febc2e] inline-block" />
@@ -171,88 +95,33 @@ export const Laptop3DShowcase: React.FC = () => {
                   </div>
                   <div className="px-3 py-[2px] rounded-md bg-neutral-800/70 border border-neutral-700/40 text-[9px] font-mono text-neutral-400 flex items-center gap-1">
                     <Globe size={10} className="text-sky-400" />
-                    <span>natnael.dev</span>
+                    <span>natited.pro.et</span>
                   </div>
                   <span className="text-[8px] text-neutral-600 font-mono tracking-wider">⌘</span>
                 </div>
 
-                {/* Project content display — animated slide transitions */}
-                <div className="flex-1 relative overflow-hidden">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={activeSlide}
-                      initial={{ opacity: 0, x: 30 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -30 }}
-                      transition={{ duration: 0.5, ease: "easeInOut" }}
-                      className="absolute inset-0 flex flex-col justify-between p-4"
-                      style={{ background: current.gradient }}
-                    >
-                      {/* Ambient glow */}
-                      <div
-                        className="absolute -right-6 -bottom-6 w-32 h-32 rounded-full blur-2xl"
-                        style={{ background: current.accent, opacity: 0.12 }}
-                      />
+                {/* Screen Content — Live Portfolio Screenshot */}
+                <div className="flex-1 relative overflow-hidden bg-neutral-950">
+                  <img
+                    src="/assets/portfolio.png"
+                    alt="Natnael Tewodros Portfolio Preview"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/screen:scale-105"
+                  />
+                  {/* Subtle glass reflection overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.04] to-transparent pointer-events-none" />
 
-                      {/* Tag + tech row */}
-                      <div className="flex items-center justify-between relative z-10">
-                        <span
-                          className="inline-flex items-center gap-1 px-2 py-[3px] rounded-full border text-[8px] font-bold uppercase tracking-wider"
-                          style={{
-                            borderColor: `${current.accent}40`,
-                            color: current.accent,
-                            backgroundColor: `${current.accent}15`,
-                          }}
-                        >
-                          <Sparkle size={10} weight="fill" />
-                          {current.tag}
-                        </span>
-                        <span className="text-[8px] font-mono text-neutral-500 uppercase tracking-widest">
-                          {current.tech}
-                        </span>
-                      </div>
-
-                      {/* Title + code */}
-                      <div className="my-auto py-1.5 relative z-10">
-                        <h3 className="font-display font-black text-lg sm:text-2xl uppercase tracking-tight text-white mb-2 leading-tight">
-                          {current.title}
-                        </h3>
-                        <div className="p-2.5 rounded-md bg-black/60 border border-white/[0.06] text-[10px] font-mono text-emerald-400 leading-relaxed overflow-hidden">
-                          <pre className="whitespace-pre-wrap">{current.code}</pre>
-                        </div>
-                      </div>
-
-                      {/* Bottom bar */}
-                      <div className="flex items-center justify-between relative z-10 pt-1.5 border-t border-white/[0.06] text-[8px] font-mono text-neutral-500 uppercase tracking-widest">
-                        <span>Live Preview</span>
-                        <div className="flex gap-1.5">
-                          {showcaseProjects.map((_, i) => (
-                            <button
-                              key={i}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setActiveSlide(i);
-                              }}
-                              className="rounded-full transition-all duration-300 focus:outline-none"
-                              aria-label={`Showcase slide ${i + 1}`}
-                              style={{
-                                width: i === activeSlide ? 16 : 6,
-                                height: 6,
-                                backgroundColor: i === activeSlide ? current.accent : "rgba(255,255,255,0.25)",
-                              }}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    </motion.div>
-                  </AnimatePresence>
+                  {/* Live status badge */}
+                  <div className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md border border-white/10 flex items-center gap-1.5 text-[9px] font-mono text-neutral-300 pointer-events-none shadow-md">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>LIVE</span>
+                  </div>
                 </div>
 
               </div>
             </div>
           </motion.div>
 
-          {/* LAPTOP BASE (keyboard deck) — the hinge strip */}
+          {/* LAPTOP BASE (keyboard deck) */}
           <div
             style={{
               background: "linear-gradient(90deg, #404040 0%, #525252 40%, #525252 60%, #404040 100%)",
@@ -264,7 +133,7 @@ export const Laptop3DShowcase: React.FC = () => {
             <div className="w-14 h-[4px] rounded-full bg-neutral-800/80" />
           </div>
 
-          {/* GROUND SHADOW — diffuse elliptical shadow beneath laptop */}
+          {/* GROUND SHADOW */}
           <motion.div
             initial={{ opacity: shouldReduceMotion ? 0.4 : 0, scaleX: shouldReduceMotion ? 1 : 0.5 }}
             animate={{ opacity: 0.4, scaleX: 1 }}
