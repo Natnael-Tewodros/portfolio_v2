@@ -33,7 +33,6 @@ const projectsList: Project[] = [
     platform: "React / Node.js",
     description: "Financial saving circle platform with group payments, draw schedules, and real-time transaction tracking.",
     tech: ["React", "TypeScript", "Express", "Prisma", "PostgreSQL"],
-    image: "/assets/project2.png",
     github: "https://github.com/Natnael-Tewodros/Ekub",
     demo: "#",
     badge: "Side Project"
@@ -79,9 +78,9 @@ const projectsList: Project[] = [
     category: "Interactive Design",
     type: "side_project",
     platform: "React / Vite / Motion",
-    description: "High-performance personal engineering portfolio featuring interactive 3D perspective models and fluid canvas physics.",
+    description: "Personal engineering portfolio showcasing performant web platforms, elegant user experiences, interactive 3D perspective models, and fluid canvas physics.",
     tech: ["React", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    image: "/assets/project2.png",
+    image: "/assets/portfolio.png",
     github: "https://github.com/Natnael-Tewodros/portfolio_v2",
     demo: "#",
     badge: "Side Project"
@@ -305,15 +304,17 @@ const Projects: React.FC = () => {
                     </div>
 
                     <div className="flex items-center justify-between gap-2 pt-3 border-t border-border/60">
-                      {item.type === "side_project" && item.image ? (
+                      {item.type === "side_project" ? (
                         <div className="flex items-center gap-2">
-                          <button
-                            onClick={() => setSelectedProject(item)}
-                            className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-border bg-foreground text-background hover:opacity-90 active:scale-95 text-[11px] font-semibold uppercase tracking-wider transition-all duration-200 shadow-sm"
-                          >
-                            <Image size={15} weight="duotone" />
-                            <span>View Image</span>
-                          </button>
+                          {item.image && (
+                            <button
+                              onClick={() => setSelectedProject(item)}
+                              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full border border-border bg-foreground text-background hover:opacity-90 active:scale-95 text-[11px] font-semibold uppercase tracking-wider transition-all duration-200 shadow-sm"
+                            >
+                              <Image size={15} weight="duotone" />
+                              <span>View Image</span>
+                            </button>
+                          )}
                           {item.github && (
                             <a
                               href={item.github}
@@ -388,15 +389,17 @@ const Projects: React.FC = () => {
                   </div>
 
                   <div className="flex items-center justify-between gap-2 pt-4 border-t border-border/60">
-                    {item.type === "side_project" && item.image ? (
+                    {item.type === "side_project" ? (
                       <div className="flex items-center gap-3">
-                        <button
-                          onClick={() => setSelectedProject(item)}
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-foreground text-background hover:opacity-90 active:scale-95 text-xs font-semibold uppercase tracking-wider transition-all duration-200 shadow-sm"
-                        >
-                          <Image size={16} weight="duotone" />
-                          <span>View Image</span>
-                        </button>
+                        {item.image && (
+                          <button
+                            onClick={() => setSelectedProject(item)}
+                            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-foreground text-background hover:opacity-90 active:scale-95 text-xs font-semibold uppercase tracking-wider transition-all duration-200 shadow-sm"
+                          >
+                            <Image size={16} weight="duotone" />
+                            <span>View Image</span>
+                          </button>
+                        )}
                         {item.github && (
                           <a
                             href={item.github}
