@@ -96,23 +96,23 @@ export const Laptop3DShowcase: React.FC = () => {
   const bodyTransition = reduced
     ? { duration: 0 }
     : {
-        opacity: { duration: 0.55, ease: "easeOut" as const },
-        scale: { duration: 1.1, ease: [0.22, 1, 0.36, 1] as const },
-        y: { duration: 1.1, ease: [0.22, 1, 0.36, 1] as const },
+        opacity: { duration: 0.3, ease: "easeOut" as const },
+        scale: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
+        y: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
         rotateZ: {
-          duration: 1.2,
-          delay: 0.35,
+          duration: 0.75,
+          delay: 0.18,
           ease: [0.45, 0, 0.25, 1] as const,
         },
         rotateX: {
-          duration: 1.55,
-          delay: 0.55,
+          duration: 0.95,
+          delay: 0.28,
           ease: [0.45, 0, 0.25, 1] as const,
         },
-        x: { duration: 1.1, ease: [0.22, 1, 0.36, 1] as const },
+        x: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
         rotateY: {
-          duration: 1.35,
-          delay: 0.4,
+          duration: 0.8,
+          delay: 0.2,
           ease: [0.45, 0, 0.25, 1] as const,
         },
       };
@@ -120,8 +120,8 @@ export const Laptop3DShowcase: React.FC = () => {
   const lidTransition = reduced
     ? { duration: 0 }
     : {
-        duration: 1.5,
-        delay: 0.95,
+        duration: 0.85,
+        delay: 0.55,
         ease: [0.55, 0.05, 0.2, 1] as const,
       };
 
@@ -479,7 +479,7 @@ export const Laptop3DShowcase: React.FC = () => {
               transition={
                 reduced
                   ? { duration: 0 }
-                  : { duration: 1, delay: 1.8, ease: "easeOut" }
+                  : { duration: 0.6, delay: 1.0, ease: "easeOut" }
               }
               className="absolute inset-x-[12%] -top-[10px] h-4 blur-md pointer-events-none"
               style={{
@@ -497,7 +497,7 @@ export const Laptop3DShowcase: React.FC = () => {
           transition={
             reduced
               ? { duration: 0 }
-              : { duration: 1.2, delay: 0.6, ease: [0.22, 1, 0.36, 1] }
+              : { duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }
           }
           className="w-[90%] mx-auto h-5 mt-1 rounded-[50%]"
           style={{
