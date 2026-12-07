@@ -31,19 +31,19 @@ interface Project {
 const projectsList: Project[] = [
   {
     title: "INSA Security Operations",
-    category: "Current Company OKRs",
+    category: "Company Plan · OKRs",
     type: "company_project",
     platform: "INSA / Python",
     description: "Current company plan for internal security operations.",
     tech: ["Python", "Security", "Auth", "Audits"],
     badge: "Company Work",
     objective:
-      "Make INSA's security operations faster and safer, and keep them audit-ready.",
+      "Make INSA's internal security operations measurable, secure, and efficient.",
     okrs: [
-      "Monitoring & incident-logging tools.",
-      "Secure admin dashboard authentication.",
-      "Python log automation — ~20% less manual review.",
-      "Code reviews & data-protection audits."
+      "Every critical internal service is covered by monitoring and incident logging.",
+      "Every administrative dashboard uses reviewed authentication and access controls.",
+      "Manual log-review time drops by 20% through Python automation.",
+      "All data-protection findings from code reviews and audits are closed."
     ]
   },
   {
@@ -322,7 +322,7 @@ const Projects: React.FC = () => {
           <div className="carousel-track-scroll flex gap-6 w-max px-4">
             {marqueeItems.map((item, idx) => (
               <div key={idx} className="w-[330px] sm:w-[380px] flex-shrink-0">
-                <Glass3DCard className="p-6 flex flex-col justify-between h-[360px]">
+                <Glass3DCard className="p-6 flex flex-col justify-between h-[430px]">
                   {/* Card Header & Badges */}
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-3.5">

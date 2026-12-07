@@ -18,7 +18,7 @@ const workExperience: TimelineItem[] = [
     date: "07/2025 – Present",
     location: "Addis Ababa, Ethiopia",
     summary:
-      "Security-minded software developer at INSA building monitoring, incident-logging, and secure admin tooling — with Python automation cutting manual review time by ~20%."
+      "Software developer at INSA building internal security monitoring, incident logging, secure admin authentication, and Python log automation."
   },
   {
     title: "Hardware Maintenance Technician",
