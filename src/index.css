@@ -118,7 +118,8 @@
     animation: hero-scroll 95s linear infinite;
   }
 
-  .carousel-track-scroll:hover {
+  .carousel-track-scroll:hover,
+  .carousel-track-scroll:focus-within {
     animation-play-state: paused;
   }
 

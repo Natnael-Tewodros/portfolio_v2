@@ -64,7 +64,7 @@ const Hero = () => {
           </div>
 
           {/* Signature Chromatic Title */}
-          <h1 className="font-display font-black text-5xl sm:text-7xl lg:text-8xl xl:text-9xl uppercase tracking-tighter leading-[0.85] chromatic-text text-foreground select-none">
+          <h1 className="font-display font-black text-5xl sm:text-7xl lg:text-7xl xl:text-8xl uppercase tracking-tighter leading-[0.85] chromatic-text text-foreground select-none">
             NATNAEL
             <br />
             TEWODROS

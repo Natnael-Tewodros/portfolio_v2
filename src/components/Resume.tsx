@@ -2,18 +2,23 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Briefcase, GraduationCap, DownloadSimple, CalendarBlank, MapPinLine, CaretRight } from "@phosphor-icons/react";
 
-const workExperience = [
+interface TimelineItem {
+  title: string;
+  company: string;
+  date: string;
+  location: string;
+  summary?: string;
+  details?: string[];
+}
+
+const workExperience: TimelineItem[] = [
   {
-    title: "Software-Developer",
+    title: "Software Developer",
     company: "Information Network Security Administration (INSA)",
     date: "07/2025 – Present",
     location: "Addis Ababa, Ethiopia",
-    details: [
-      "Assisted in developing internal tools for network security monitoring and incident logging.",
-      "Collaborated with senior engineers to implement secure authentication workflows for administrative dashboards.",
-      "Wrote and maintained Python scripts to automate log analysis, reducing manual review time by ~20%.",
-      "Participated in code reviews and security audits, ensuring compliance with basic data protection standards."
-    ]
+    summary:
+      "Security-minded software developer at INSA building monitoring, incident-logging, and secure admin tooling — with Python automation cutting manual review time by ~20%."
   },
   {
     title: "Hardware Maintenance Technician",
@@ -38,7 +43,7 @@ const workExperience = [
   }
 ];
 
-const education = [
+const education: TimelineItem[] = [
   {
     title: "ALX Pathway Program",
     company: "ALX, Online / Remote",
@@ -175,14 +180,22 @@ const Resume = () => {
                   </div>
                 </div>
 
-                <ul className="space-y-3 text-sm text-foreground/80 leading-relaxed">
-                  {item.details.map((detail, dIdx) => (
-                    <li key={dIdx} className="flex items-start gap-2.5">
-                      <CaretRight size={15} weight="bold" className="text-sky-400 mt-1 flex-shrink-0" />
-                      <span>{detail}</span>
-                    </li>
-                  ))}
-                </ul>
+                {item.summary && (
+                  <p className="max-w-3xl text-sm text-foreground/80 leading-relaxed">
+                    {item.summary}
+                  </p>
+                )}
+
+                {item.details && item.details.length > 0 && (
+                  <ul className="space-y-3 text-sm text-foreground/80 leading-relaxed">
+                    {item.details.map((detail, dIdx) => (
+                      <li key={dIdx} className="flex items-start gap-2.5">
+                        <CaretRight size={15} weight="bold" className="text-sky-400 mt-1 flex-shrink-0" />
+                        <span>{detail}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </motion.div>

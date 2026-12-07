@@ -19,7 +19,8 @@ const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [showScrollTop, setShowScrollTop] = useState(false);
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
 
   const navItems = [
     { name: "Home", href: "#home", icon: House },
@@ -122,12 +123,12 @@ const Navigation = () => {
           <div className="flex items-center gap-1">
             {/* Theme Toggle Button */}
             <button
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              onClick={() => setTheme(isDark ? "light" : "dark")}
               className="p-2 rounded-full text-foreground/80 hover:text-foreground hover:bg-muted/70 transition-all duration-200 active:scale-95 focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none"
-              title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              title={`Switch to ${isDark ? "light" : "dark"} mode`}
+              aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
             >
-              {theme === "dark" ? (
+              {isDark ? (
                 <SunDim size={18} weight="duotone" className="text-amber-400 animate-fade-in" />
               ) : (
                 <MoonStars size={18} weight="duotone" className="text-indigo-600 animate-fade-in" />

@@ -9,7 +9,8 @@ import {
   FilmStrip,
   ShieldCheck,
   GithubLogo,
-  LockKey
+  LockKey,
+  Target
 } from "@phosphor-icons/react";
 
 interface Project {
@@ -23,9 +24,28 @@ interface Project {
   github?: string;
   demo?: string;
   badge: string;
+  objective?: string;
+  okrs?: string[];
 }
 
 const projectsList: Project[] = [
+  {
+    title: "INSA Security Operations",
+    category: "Current Company OKRs",
+    type: "company_project",
+    platform: "INSA / Python",
+    description: "Current company plan for internal security operations.",
+    tech: ["Python", "Security", "Auth", "Audits"],
+    badge: "Company Work",
+    objective:
+      "Make INSA's security operations faster and safer, and keep them audit-ready.",
+    okrs: [
+      "Monitoring & incident-logging tools.",
+      "Secure admin dashboard authentication.",
+      "Python log automation — ~20% less manual review.",
+      "Code reviews & data-protection audits."
+    ]
+  },
   {
     title: "Ekub Platform",
     category: "Financial App",
@@ -88,6 +108,49 @@ const projectsList: Project[] = [
   }
 ];
 
+// Compact OKR list used inside the current company-work project card.
+const ProjectOkrList: React.FC<{
+  objective?: string;
+  okrs: string[];
+  compact?: boolean;
+}> = ({ objective, okrs, compact = false }) => (
+  <div className={compact ? "mb-3" : "mb-5"}>
+    {objective && (
+      <div className="mb-3">
+        <div className="mb-1 text-[9px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+          Objective
+        </div>
+        <p
+          className={`font-semibold text-foreground ${
+            compact ? "text-[11px] leading-snug" : "text-xs leading-relaxed"
+          }`}
+        >
+          {objective}
+        </p>
+      </div>
+    )}
+    <div className="mb-1.5 flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+      <Target size={11} weight="duotone" />
+      Key Results
+    </div>
+    <ul className={compact ? "space-y-2" : "space-y-2.5"}>
+      {okrs.map((okr, index) => (
+        <li
+          key={index}
+          className={`flex gap-2 text-foreground/80 ${
+            compact ? "text-[11px] leading-snug" : "text-xs leading-relaxed"
+          }`}
+        >
+          <span className="pt-0.5 font-mono text-[9px] font-semibold text-sky-600/80 dark:text-sky-400/80">
+            KR{String(index + 1).padStart(2, "0")}
+          </span>
+          <span>{okr}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
 // 3D Floating Glass Card with dynamic specular glare & perspective tilt
 const Glass3DCard: React.FC<{
   children: React.ReactNode;
@@ -106,15 +169,15 @@ const Glass3DCard: React.FC<{
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    const rX = ((y - centerY) / centerY) * -9;
-    const rY = ((x - centerX) / centerX) * 9;
+    const rX = ((y - centerY) / centerY) * -5;
+    const rY = ((x - centerX) / centerX) * 5;
 
     setRotX(rX);
     setRotY(rY);
     setGlare({
       x: (x / rect.width) * 100,
       y: (y / rect.height) * 100,
-      opacity: 0.18,
+      opacity: 0.12,
     });
   };
 
@@ -135,7 +198,7 @@ const Glass3DCard: React.FC<{
           transition: "transform 0.15s ease-out",
           transformStyle: "preserve-3d",
         }}
-        className={`relative rounded-3xl border border-border/80 bg-card/70 backdrop-blur-xl shadow-xl hover:shadow-2xl hover:border-sky-400/50 transition-colors duration-300 overflow-hidden ${className}`}
+        className={`group relative rounded-3xl border border-border/80 bg-card/70 backdrop-blur-xl shadow-xl hover:shadow-2xl hover:border-sky-400/50 transition-colors duration-300 overflow-hidden ${className}`}
       >
         {/* Specular Glass Glare Reflection Layer */}
         <div
@@ -286,26 +349,46 @@ const Projects: React.FC = () => {
                       {item.category}
                     </span>
 
-                    <p className="text-xs text-foreground/80 leading-relaxed line-clamp-3 mb-4">
-                      {item.description}
-                    </p>
+                    {item.okrs ? (
+                      <ProjectOkrList
+                        objective={item.objective}
+                        okrs={item.okrs}
+                        compact
+                      />
+                    ) : (
+                      <p className="text-xs text-foreground/80 leading-relaxed line-clamp-3 mb-4">
+                        {item.description}
+                      </p>
+                    )}
                   </div>
 
                   {/* Tech Stack & Action Footer */}
                   <div>
-                    <div className="flex flex-wrap gap-1.5 mb-4">
-                      {item.tech.map((t, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="px-2.5 py-0.5 rounded-full border border-border/60 bg-muted/40 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
+                    {!item.okrs && (
+                      <div className="flex flex-wrap gap-1.5 mb-4">
+                        {item.tech.map((t, tIdx) => (
+                          <span
+                            key={tIdx}
+                            className="px-2.5 py-0.5 rounded-full border border-border/60 bg-muted/40 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
 
                     <div className="flex items-center justify-between gap-2 pt-3 border-t border-border/60">
-                      {item.type === "side_project" ? (
+                      {item.okrs ? (
+                        <>
+                          <span className="flex items-center gap-1.5 text-[11px] font-mono text-muted-foreground">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                            In progress
+                          </span>
+                          <span className="text-[9px] font-mono uppercase tracking-wider text-muted-foreground">
+                            07/2025 – Present
+                          </span>
+                        </>
+                      ) : item.type === "side_project" ? (
                         <div className="flex items-center gap-2">
                           {item.image && (
                             <button
@@ -372,25 +455,44 @@ const Projects: React.FC = () => {
                     {item.category}
                   </span>
 
-                  <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed mb-6">
-                    {item.description}
-                  </p>
+                  {item.okrs ? (
+                    <ProjectOkrList
+                      objective={item.objective}
+                      okrs={item.okrs}
+                    />
+                  ) : (
+                    <p className="text-xs sm:text-sm text-foreground/80 leading-relaxed mb-6">
+                      {item.description}
+                    </p>
+                  )}
                 </div>
 
                 <div>
-                  <div className="flex flex-wrap gap-1.5 mb-5">
-                    {item.tech.map((t, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="px-2.5 py-1 rounded-full border border-border/60 bg-muted/40 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+                  {!item.okrs && (
+                    <div className="flex flex-wrap gap-1.5 mb-5">
+                      {item.tech.map((t, tIdx) => (
+                        <span
+                          key={tIdx}
+                          className="px-2.5 py-1 rounded-full border border-border/60 bg-muted/40 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  )}
 
                   <div className="flex items-center justify-between gap-2 pt-4 border-t border-border/60">
-                    {item.type === "side_project" ? (
+                    {item.okrs ? (
+                      <>
+                        <span className="flex items-center gap-1.5 text-xs font-mono text-muted-foreground">
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          In progress
+                        </span>
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
+                          07/2025 – Present
+                        </span>
+                      </>
+                    ) : item.type === "side_project" ? (
                       <div className="flex items-center gap-3">
                         {item.image && (
                           <button
