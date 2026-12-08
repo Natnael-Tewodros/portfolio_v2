@@ -227,7 +227,17 @@ const Projects: React.FC = () => {
   }, []);
 
   // Company work and side projects share one continuous slider.
-  const marqueeItems = [...projectsList, ...projectsList, ...projectsList];
+  // Keep each type grouped so the two kinds never interleave.
+  const orderedProjects = [...projectsList].sort((a, b) => {
+    if (a.type === b.type) return 0;
+    return a.type === "company_project" ? -1 : 1;
+  });
+
+  const marqueeItems = [
+    ...orderedProjects,
+    ...orderedProjects,
+    ...orderedProjects,
+  ];
 
   return (
     <section id="projects" className="py-24 border-t border-border/60 relative bg-background/50 overflow-hidden">
@@ -389,7 +399,7 @@ const Projects: React.FC = () => {
         /* Static 3D Glass Grid View */
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in">
-            {projectsList.map((item, idx) => (
+            {orderedProjects.map((item, idx) => (
               <Glass3DCard key={idx} className="p-7 flex flex-col justify-between min-h-[380px]">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
