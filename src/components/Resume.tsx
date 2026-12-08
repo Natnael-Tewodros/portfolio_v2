@@ -13,12 +13,19 @@ interface TimelineItem {
 
 const workExperience: TimelineItem[] = [
   {
-    title: "Software Developer",
+    title: "Software Engineer",
     company: "Information Network Security Administration (INSA)",
     date: "07/2025 – Present",
     location: "Addis Ababa, Ethiopia",
     summary:
-      "Software developer at INSA building internal security monitoring, incident logging, secure admin authentication, and Python log automation."
+      "Full-stack developer building secure internal systems for one of Ethiopia's key national security institutions.",
+    details: [
+      "Build and maintain backend services and REST APIs with Spring Boot.",
+      "Develop responsive admin dashboards and interfaces with React + Vite.",
+      "Implement secure admin authentication and access control.",
+      "Design security monitoring and incident logging features.",
+      "Automate log processing and analysis with Python."
+    ]
   },
   {
     title: "Hardware Maintenance Technician",
