@@ -23,6 +23,7 @@ interface Project {
   image?: string;
   github?: string;
   demo?: string;
+  privateRepo?: boolean;
   badge: string;
   objective?: string;
   okrs?: string[];
@@ -55,6 +56,7 @@ const projectsList: Project[] = [
     tech: ["React", "TypeScript", "Express", "Prisma", "PostgreSQL"],
     image: "/assets/ekub.jpg",
     github: "https://github.com/Natnael-Tewodros/Ekub",
+    privateRepo: true,
     demo: "#",
     badge: "Side Project"
   },
@@ -370,7 +372,16 @@ const Projects: React.FC = () => {
                               <span>View Image</span>
                             </button>
                           )}
-                          {item.github && (
+                          {item.privateRepo ? (
+                            <a
+                              href="#contact"
+                              title="Private repository — request access"
+                              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-border/80 bg-card text-muted-foreground hover:text-foreground transition-colors text-[10px] font-semibold uppercase tracking-wider"
+                            >
+                              <LockKey size={13} weight="duotone" />
+                              <span>Private repo</span>
+                            </a>
+                          ) : item.github ? (
                             <a
                               href={item.github}
                               target="_blank"
@@ -380,7 +391,7 @@ const Projects: React.FC = () => {
                             >
                               <GithubLogo size={15} weight="duotone" />
                             </a>
-                          )}
+                          ) : null}
                         </div>
                       ) : (
                         <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground">
@@ -474,7 +485,16 @@ const Projects: React.FC = () => {
                             <span>View Image</span>
                           </button>
                         )}
-                        {item.github && (
+                        {item.privateRepo ? (
+                          <a
+                            href="#contact"
+                            title="Private repository — request access"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-border/80 bg-card text-muted-foreground hover:text-foreground transition-colors text-[11px] font-semibold uppercase tracking-wider"
+                          >
+                            <LockKey size={14} weight="duotone" />
+                            <span>Private repo</span>
+                          </a>
+                        ) : item.github ? (
                           <a
                             href={item.github}
                             target="_blank"
@@ -484,7 +504,7 @@ const Projects: React.FC = () => {
                           >
                             <GithubLogo size={16} weight="duotone" />
                           </a>
-                        )}
+                        ) : null}
                       </div>
                     ) : (
                       <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
