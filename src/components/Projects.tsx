@@ -215,7 +215,6 @@ const Glass3DCard: React.FC<{
 
 const Projects: React.FC = () => {
   const [viewMode, setViewMode] = useState<"marquee" | "grid">("marquee");
-  const [filterType, setFilterType] = useState<"all" | "side_project" | "company_project">("all");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   // Close modal on ESC key
@@ -227,12 +226,8 @@ const Projects: React.FC = () => {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  const filteredProjects = projectsList.filter((p) => {
-    if (filterType === "all") return true;
-    return p.type === filterType;
-  });
-
-  const marqueeItems = [...filteredProjects, ...filteredProjects, ...filteredProjects];
+  // Company work and side projects share one continuous slider.
+  const marqueeItems = [...projectsList, ...projectsList, ...projectsList];
 
   return (
     <section id="projects" className="py-24 border-t border-border/60 relative bg-background/50 overflow-hidden">
@@ -249,42 +244,8 @@ const Projects: React.FC = () => {
             </h2>
           </div>
 
-          {/* View Mode & Filter Controls */}
+          {/* View Mode Controls */}
           <div className="flex flex-wrap items-center gap-2 self-start md:self-auto">
-            {/* Filter Pills */}
-            <div className="flex items-center gap-1.5 p-1 rounded-full border border-border/80 bg-card/60">
-              <button
-                onClick={() => setFilterType("all")}
-                className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider transition-all ${
-                  filterType === "all"
-                    ? "bg-foreground text-background shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                All ({projectsList.length})
-              </button>
-              <button
-                onClick={() => setFilterType("side_project")}
-                className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider transition-all ${
-                  filterType === "side_project"
-                    ? "bg-foreground text-background shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                Side Projects
-              </button>
-              <button
-                onClick={() => setFilterType("company_project")}
-                className={`px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider transition-all ${
-                  filterType === "company_project"
-                    ? "bg-foreground text-background shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                Company Work
-              </button>
-            </div>
-
             {/* Layout Toggle (Marquee / Grid) */}
             <div className="flex items-center gap-1 p-1 rounded-full border border-border/80 bg-card/60">
               <button
@@ -428,7 +389,7 @@ const Projects: React.FC = () => {
         /* Static 3D Glass Grid View */
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-fade-in">
-            {filteredProjects.map((item, idx) => (
+            {projectsList.map((item, idx) => (
               <Glass3DCard key={idx} className="p-7 flex flex-col justify-between min-h-[380px]">
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
